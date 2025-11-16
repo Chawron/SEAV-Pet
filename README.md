@@ -1,143 +1,229 @@
-# 🌴 SEA Monster V-Pet 🌴
+# 🌴 SEA Monster V-Pet - Digivice Edition 🌴
 
-A browser-based virtual pet game featuring mythological creatures and monsters from Southeast Asian folklore.
+A retro LCD-style virtual pet game featuring mythological creatures from Southeast Asian folklore. Inspired by classic Digivice devices, this browser-based game combines nostalgic pixel aesthetics with rich cultural storytelling.
 
 ## 🎮 About the Game
 
-SEA Monster V-Pet is an interactive browser game where you can adopt and care for mystical creatures from Southeast Asian mythology. Each creature has unique characteristics based on authentic folklore, requiring different care approaches and offering educational insights into the rich cultural heritage of the region.
+SEA Monster V-Pet reimagines the classic Digivice experience with Southeast Asian mythology. Raise mythical creatures, battle wild spirits, train your pet, and watch them evolve through different life stages - all rendered in nostalgic LCD screen style!
+
+## 🎨 Digivice Features
+
+### Authentic Retro Aesthetic
+- **LCD Screen Effect**: Green-tinted monochrome display with scan lines
+- **Pixel-Perfect Graphics**: Retro sprite-style rendering
+- **Device Shell Design**: Red Digivice-inspired housing with power LED
+- **3-Button Navigation**: Classic left/center/right button control
+- **8-bit Style**: Press Start 2P retro font
+
+### Classic Gameplay
+- **Button Navigation**: Use ◄ and ► to select actions, ● to execute
+- **Multiple Actions**: 9 different interactions including battle mode
+- **Evolution System**: Baby → Adult → Elder progression
+- **Battle System**: Fight wild spirits to gain EXP and level up
+- **Training Mode**: Build strength and earn experience
 
 ## 🐉 Available Creatures
 
-### Pontianak (Malaysia/Indonesia)
-A vampiric ghost from Malay folklore. Prefers darkness and offerings of flowers.
+### Pontianak (Malaysia/Indonesia) 👻
+A vampiric ghost from Malay folklore. Thrives in darkness with offerings of flowers.
 
-### Naga (Regional - Southeast Asia)
-A divine serpent deity from Buddhist and Hindu mythology. Associated with water, rain, and prosperity.
+**Stats Decay:**
+- Hunger: 0.5/min
+- Happiness: 0.3/min
+- Energy: 0.4/min
 
-### Krasue (Thailand)
-A floating head spirit from Thai folklore. Active at night with mysterious nature.
+### Naga (Regional - Southeast Asia) 🐉
+Divine serpent deity from Buddhist/Hindu mythology. Associated with water and prosperity.
 
-## ✨ Features
+**Stats Decay:**
+- Hunger: 0.3/min
+- Happiness: 0.4/min
+- Energy: 0.3/min
 
-### Core Gameplay
-- **Multiple Monster Types**: Choose from various Southeast Asian mythological creatures
-- **Stats System**: Manage Hunger, Happiness, Energy, and Health
-- **Growth Stages**: Watch your pet evolve from Baby → Adult → Elder
-- **Experience System**: Earn XP through interactions and care
+### Krasue (Thailand) 💫
+Floating head spirit from Thai folklore. Active at night, mysterious and tragic.
 
-### Interactions
-- 🍖 **Feed**: Keep your pet well-fed
-- 🎮 **Play**: Play with your pet to increase happiness
-- 🧹 **Clean**: Maintain your pet's hygiene
-- 😴 **Sleep**: Let your pet rest and restore energy
-- 🌺 **Offering**: Give sacred offerings for special bonuses
+**Stats Decay:**
+- Hunger: 0.4/min
+- Happiness: 0.5/min
+- Energy: 0.6/min
 
-### Progression
-- **Evolution System**: Pets grow through different life stages
-- **Achievement System**: Unlock achievements for milestones
-- **Currency**: Earn coins by caring for your pet
-- **Day/Night Cycle**: Real-time day and night affecting gameplay
+## ✨ Game Features
 
-### Data Persistence
-- **Auto-Save**: Game automatically saves your progress
-- **Local Storage**: All data stored locally in your browser
-- **Time Management**: Stats decay realistically even when offline
+### Core Mechanics
+- **Stats Management**: HP, Hunger, Happiness, Strength (Energy)
+- **Evolution Stages**: Baby (0 EXP) → Adult (500 EXP) → Elder (1500 EXP)
+- **Level System**: Gain levels through evolution and battles
+- **Win Tracking**: Count your battle victories
 
-## 🚀 How to Play
+### Interactions (9 Actions)
+1. **🍖 Feed**: Restore hunger (+25), gain happiness (+5), earn EXP (+5)
+2. **💪 Train**: Build strength, lose energy (-25), earn EXP (+20), boost HP (+5)
+3. **🎮 Play**: Increase happiness (+25), lose energy (-15), earn EXP (+10)
+4. **🧹 Clean**: Boost happiness (+10) and health (+10), earn EXP (+5)
+5. **😴 Sleep**: Toggle sleep mode, restore energy to 100%
+6. **⚔️ Battle**: Fight wild spirits for major EXP (requires 30+ HP, 30+ Energy)
+7. **📊 Status**: View detailed pet statistics
+8. **📱 Call**: Interact with your pet for fun responses
+9. **🔄 Reset**: Start over with a new pet
 
-1. **Open the Game**: Simply open `index.html` in your web browser
-2. **Choose Your Pet**: Select a creature from the available options
-3. **Care for Your Pet**: Use the action buttons to interact
-4. **Watch It Grow**: Keep stats high to help your pet evolve
-5. **Unlock Achievements**: Complete milestones for rewards
+### Battle System
+- **Enemy Scaling**: Stronger enemies as you level up
+- **4 Battle Actions**:
+  - **Attack**: Standard damage (15 + level×3)
+  - **Defend**: Reduce incoming damage by 50%
+  - **Special**: Powerful attack (25 + level×5) costs 20 energy
+  - **Run**: 70% chance to escape
+- **Rewards**: +30-50 EXP per victory
+- **Consequences**: Lost battles reduce HP and happiness
 
-## 📋 Requirements
+### Progression System
+- **Experience Points**: Earned through all activities
+- **Level Up**: Happens during evolution
+- **Win Counter**: Tracks battle victories
+- **Age Tracker**: Measures pet lifespan in days
 
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- JavaScript enabled
-- Local storage enabled
+### Time Management
+- **Real-Time Day/Night Cycle**: Visual changes at 6 AM/6 PM
+- **Auto-Save**: Every minute + on page close
+- **Offline Progress**: Stats decay even when you're away
+- **Time-Based Decay**: Stats decrease gradually while active
 
-## 🎯 Achievements
+## 🎯 How to Play
 
-- 🍖 **First Meal**: Feed your pet for the first time
-- 🎮 **Playtime**: Play with your pet for the first time
-- 👶 **Growing Up**: Evolve your pet to baby stage
-- ⭐ **Maturity**: Evolve your pet to adult stage
-- 💰 **Wealthy Guardian**: Collect 500 coins
-- 📅 **One Week**: Keep your pet alive for 7 days
-- 😊 **Pure Joy**: Reach 100 happiness
+### Getting Started
+1. Open `index.html` in your web browser
+2. Select a creature from the LCD screen
+3. Watch your pet hatch on the retro display!
 
-## 🎨 Technical Details
+### Navigation
+- **◄ Left Button**: Navigate left through actions
+- **► Right Button**: Navigate right through actions
+- **● Center Button**: Execute selected action
+- **Click Actions**: Alternatively, click action icons directly
+
+### Tips for Success
+1. **Balance is Key**: Keep all stats above 20% for optimal health
+2. **Train Before Battle**: Build EXP through training first
+3. **Manage Energy**: Don't let your pet get exhausted
+4. **Sleep Strategically**: Use sleep mode to restore energy quickly
+5. **Battle Wisely**: Ensure HP > 30 and Energy > 30 before fighting
+
+### Winning Strategies
+- **Early Game**: Focus on feeding and playing to build happiness
+- **Mid Game**: Start training and battling to gain EXP
+- **Late Game**: Balance all stats while pursuing evolution
+
+## 🔧 Technical Details
 
 ### Built With
-- **HTML5**: Structure and layout
-- **CSS3**: Styling and animations
-- **Vanilla JavaScript**: Game logic and interactions
-- **Local Storage API**: Data persistence
+- **HTML5**: Semantic structure
+- **CSS3**: LCD screen effects, scan lines, pixel rendering
+- **Vanilla JavaScript**: All game logic and interactions
+- **Local Storage API**: Persistent data
+- **Google Fonts**: Press Start 2P retro font
 
 ### File Structure
 ```
 SEAV-Pet/
-├── index.html          # Main HTML structure
-├── styles.css          # Styling and animations
-├── game.js            # Core game logic
-├── monsters.js        # Monster data and definitions
-├── storage.js         # Local storage management
+├── index.html          # Digivice UI structure
+├── styles.css          # LCD screen aesthetic & animations
+├── game.js            # Core game logic with battle system
+├── monsters.js        # Monster data & cultural info
+├── storage.js         # Save/load system
 └── README.md          # Documentation
 ```
 
 ### Key Components
 
-**monsters.js**
-- Monster definitions with cultural information
-- Growth stages and requirements
-- Food items and effects
-- Achievement definitions
+**index.html**
+- Digivice device shell with power LED
+- LCD screen with scan lines
+- 3-button navigation system
+- Battle screen interface
+- Status menu overlay
 
-**storage.js**
-- Save/load game functionality
-- Auto-save system
-- Achievement persistence
-- Time tracking
+**styles.css**
+- LCD green screen effect
+- Pixel-perfect rendering
+- Retro button design
+- Scan line animations
+- Responsive Digivice layout
 
 **game.js**
-- Game state management
-- Stats update system
-- Interaction handlers
-- UI updates
-- Evolution system
+- Button navigation system
+- Battle mechanics with turns
+- Training system
+- Evolution tracking
+- Real-time stat updates
+
+**monsters.js**
+- 3 SEA creatures with lore
+- Evolution stages
+- Cultural information
+- Stat decay rates
+
+**storage.js**
+- Auto-save every minute
+- Time-based progression
+- Data persistence
+- Save/load functionality
 
 ## 🌏 Cultural Authenticity
 
-Each creature in the game is based on authentic Southeast Asian folklore:
+Each creature represents authentic Southeast Asian folklore:
 
-- **Educational Tooltips**: Learn about the cultural origins
-- **Respectful Representation**: Creatures portrayed with cultural sensitivity
-- **Regional Diversity**: Representing multiple Southeast Asian cultures
+### Pontianak
+- Origin: Malay/Indonesian mythology
+- Lore: Spirit of woman who died in childbirth
+- Cultural Notes: Associated with banana trees, deterred by sharp objects
 
-## 🎲 Gameplay Tips
+### Naga
+- Origin: Regional (Buddhist/Hindu)
+- Lore: Divine serpent protector
+- Cultural Notes: Guards temples and water sources across SEA
 
-1. **Balance Care**: Keep all stats above 20% to maintain health
-2. **Play Regularly**: Interact daily to prevent stat decay
-3. **Manage Energy**: Don't let your pet get too tired
-4. **Save Coins**: Use offerings strategically for big stat boosts
-5. **Check Often**: Stats decay over time, even when offline
+### Krasue
+- Origin: Thai folklore
+- Lore: Cursed floating head spirit
+- Cultural Notes: People use thorny barriers for protection
 
-## 🔮 Future Enhancements (Roadmap)
+## 📊 Game Statistics
 
-### Phase 2: Enhancement
-- [ ] Shop system for purchasing items
-- [ ] Mini-games for entertainment
-- [ ] Sound effects and music
-- [ ] More monster types
-- [ ] Enhanced animations
+### Evolution Requirements
+- **Baby**: 0 EXP (starting stage)
+- **Adult**: 500 EXP
+- **Elder**: 1500 EXP
 
-### Phase 3: Advanced
-- [ ] Battle system
-- [ ] Social features
-- [ ] Multiple save slots
-- [ ] Mobile responsive improvements
-- [ ] Multi-language support
+### Action Benefits
+| Action | Energy | Hunger | Happiness | HP | EXP |
+|--------|--------|--------|-----------|-----|-----|
+| Feed | - | +25 | +5 | - | +5 |
+| Train | -25 | -10 | - | +5 | +20 |
+| Play | -15 | - | +25 | - | +10 |
+| Clean | - | - | +10 | +10 | +5 |
+| Sleep | +100 | - | - | - | - |
+| Battle Win | -20 | - | - | - | +30-50 |
+
+### Battle Formulas
+- **Enemy HP**: 50 + (level × 10)
+- **Enemy Attack**: 10 + (level × 2)
+- **Attack Damage**: 15 + (level × 3) + random(0-10)
+- **Special Damage**: 25 + (level × 5) + random(0-15)
+
+## 🎲 Gameplay Depth
+
+### Stat Interactions
+- **Health**: Drops if Hunger or Happiness < 20%
+- **Health Regen**: Slowly recovers when stats are healthy
+- **Sleep Mode**: Pauses stat decay while active
+- **Battle Requirements**: Min 30 HP and 30 Energy to enter
+
+### Risk vs Reward
+- **Training**: High EXP but drains energy fast
+- **Battle**: Highest EXP but risks HP loss
+- **Playing**: Moderate EXP, great for happiness
+- **Feeding**: Low EXP but essential for survival
 
 ## 📱 Browser Compatibility
 
@@ -145,38 +231,58 @@ Each creature in the game is based on authentic Southeast Asian folklore:
 - ✅ Firefox
 - ✅ Safari
 - ✅ Edge
-- ⚠️ Mobile browsers (basic support)
+- ⚠️ Mobile browsers (playable, better on tablet)
 
-## 🐛 Known Issues
+## 🎨 Customization
 
-- Stats decay even during sleep mode (by design)
-- Shop and some features are placeholders
-- Mobile layout needs optimization
+The Digivice color scheme can be changed by modifying:
+- `styles.css` line 26-27: Device shell gradient
+- `styles.css` line 86-87: LCD screen color
+- `styles.css` line 386-388: Button colors
 
-## 📄 License
+## 🚀 Future Enhancements
 
-This project is open source and available for educational purposes.
+### Planned Features
+- [ ] Sound effects for actions
+- [ ] Additional SEA creatures (Aswang, Phi Pop, Bunian)
+- [ ] Item system and inventory
+- [ ] Multiple save slots
+- [ ] Achievement badges
+- [ ] Multiplayer battles
+- [ ] Evolution branching paths
+
+## 📖 Development
+
+### Running Locally
+1. Clone/download the repository
+2. Open `index.html` in any modern browser
+3. No build process required!
+
+### Save Data Location
+- Stored in browser's localStorage
+- Key: `seaMonsterVPet`
+- Persists between sessions
+- Clear browser data to reset
+
+## 🎓 Educational Value
+
+Learn about Southeast Asian folklore while playing:
+- Creature origins and mythology
+- Cultural practices and beliefs
+- Regional diversity across SEA
+- Traditional storytelling
+
+## 📝 License
+
+Open source project for educational purposes.
 
 ## 🙏 Acknowledgments
 
+- Digimon/Tamagotchi for virtual pet inspiration
 - Southeast Asian folklore and mythology
-- Cultural heritage of Malaysia, Indonesia, Thailand, and other SEA nations
-- The rich storytelling traditions of the region
-
-## 👨‍💻 Development
-
-To run the game:
-1. Clone or download the repository
-2. Open `index.html` in your browser
-3. No build process or dependencies required!
-
-## 🤝 Contributing
-
-Contributions are welcome! Please ensure:
-- Cultural accuracy and sensitivity
-- Code quality and documentation
-- Testing across browsers
+- Retro gaming aesthetics
+- Press Start 2P font by CodeMan38
 
 ---
 
-**Enjoy caring for your mythical companion!** 🌴✨
+**Experience the nostalgia of Digivice with the magic of Southeast Asian mythology!** 🎮✨

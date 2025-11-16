@@ -3,48 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEA Monster V-Pet</title>
+    <title>SEA Monster V-Pet - Digivice</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="game-container">
-        <!-- Header -->
+        <!-- Power LED -->
+        <div class="power-led"></div>
+
+        <!-- LCD Screen Header -->
         <header class="game-header">
-            <h1>🌴 SEA Monster V-Pet 🌴</h1>
+            <h1>SEA V-PET</h1>
             <div class="time-display">
-                <span id="game-time">Day</span>
+                <span id="game-time">DAY</span>
             </div>
         </header>
 
         <!-- Monster Selection Screen -->
         <div id="selection-screen" class="screen">
             <div class="selection-container">
-                <h2>Choose Your Mythical Companion</h2>
-                <p class="subtitle">Select a creature from Southeast Asian folklore</p>
+                <h2>Choose Pet</h2>
+                <p class="subtitle">Select Monster</p>
 
                 <div class="monster-grid">
                     <div class="monster-card" data-monster="pontianak">
                         <div class="monster-icon">👻</div>
                         <h3>Pontianak</h3>
-                        <p class="origin">Malaysia/Indonesia</p>
-                        <p class="description">A vampiric ghost. Loves darkness and offerings of flowers.</p>
-                        <button class="select-btn" onclick="selectMonster('pontianak')">Choose</button>
+                        <p class="origin">Malaysia</p>
+                        <p class="description">Night spirit from folklore</p>
+                        <button class="select-btn" onclick="selectMonster('pontianak')">Select</button>
                     </div>
 
                     <div class="monster-card" data-monster="naga">
                         <div class="monster-icon">🐉</div>
                         <h3>Naga</h3>
                         <p class="origin">Regional</p>
-                        <p class="description">A divine serpent. Prefers water and sacred offerings.</p>
-                        <button class="select-btn" onclick="selectMonster('naga')">Choose</button>
+                        <p class="description">Divine serpent deity</p>
+                        <button class="select-btn" onclick="selectMonster('naga')">Select</button>
                     </div>
 
                     <div class="monster-card" data-monster="krasue">
                         <div class="monster-icon">💫</div>
                         <h3>Krasue</h3>
                         <p class="origin">Thailand</p>
-                        <p class="description">A floating head spirit. Active at night, mysterious nature.</p>
-                        <button class="select-btn" onclick="selectMonster('krasue')">Choose</button>
+                        <p class="description">Floating spirit</p>
+                        <button class="select-btn" onclick="selectMonster('krasue')">Select</button>
                     </div>
                 </div>
             </div>
@@ -61,7 +64,7 @@
                             <div id="pet-expression" class="pet-expression"></div>
                         </div>
                         <div class="pet-name-display">
-                            <h2 id="pet-name-label">My Pet</h2>
+                            <h2 id="pet-name-label">Monster</h2>
                             <p class="pet-stage" id="pet-stage">Baby</p>
                         </div>
                     </div>
@@ -71,7 +74,7 @@
                 <div class="stats-panel">
                     <div class="stat-bar">
                         <div class="stat-label">
-                            <span>❤️ Health</span>
+                            <span>HP</span>
                             <span id="health-value">100</span>
                         </div>
                         <div class="progress-bar">
@@ -81,7 +84,7 @@
 
                     <div class="stat-bar">
                         <div class="stat-label">
-                            <span>🍖 Hunger</span>
+                            <span>HUN</span>
                             <span id="hunger-value">100</span>
                         </div>
                         <div class="progress-bar">
@@ -91,7 +94,7 @@
 
                     <div class="stat-bar">
                         <div class="stat-label">
-                            <span>😊 Happiness</span>
+                            <span>HAP</span>
                             <span id="happiness-value">100</span>
                         </div>
                         <div class="progress-bar">
@@ -101,7 +104,7 @@
 
                     <div class="stat-bar">
                         <div class="stat-label">
-                            <span>⚡ Energy</span>
+                            <span>STR</span>
                             <span id="energy-value">100</span>
                         </div>
                         <div class="progress-bar">
@@ -111,7 +114,7 @@
 
                     <div class="stat-bar">
                         <div class="stat-label">
-                            <span>⭐ Experience</span>
+                            <span>EXP</span>
                             <span id="exp-value">0</span>
                         </div>
                         <div class="progress-bar">
@@ -123,47 +126,109 @@
 
             <!-- Control Panel -->
             <div class="control-panel">
-                <div class="action-buttons">
-                    <button class="action-btn" onclick="feedPet()">
-                        <span class="btn-icon">🍖</span>
+                <!-- Info Display -->
+                <div class="info-display">
+                    <div class="info-item">
+                        <strong>AGE</strong>
+                        <span id="pet-age">0</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>WINS</strong>
+                        <span id="wins">0</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>LVL</strong>
+                        <span id="level">1</span>
+                    </div>
+                </div>
+
+                <!-- Action Selection Grid -->
+                <div id="action-grid" class="action-grid">
+                    <div class="action-item" data-action="feed" onclick="selectAction('feed')">
+                        <span class="action-icon">🍖</span>
                         <span>Feed</span>
-                    </button>
-                    <button class="action-btn" onclick="playWithPet()">
-                        <span class="btn-icon">🎮</span>
+                    </div>
+                    <div class="action-item" data-action="train" onclick="selectAction('train')">
+                        <span class="action-icon">💪</span>
+                        <span>Train</span>
+                    </div>
+                    <div class="action-item" data-action="play" onclick="selectAction('play')">
+                        <span class="action-icon">🎮</span>
                         <span>Play</span>
-                    </button>
-                    <button class="action-btn" onclick="cleanPet()">
-                        <span class="btn-icon">🧹</span>
+                    </div>
+                    <div class="action-item" data-action="clean" onclick="selectAction('clean')">
+                        <span class="action-icon">🧹</span>
                         <span>Clean</span>
-                    </button>
-                    <button class="action-btn" onclick="putToSleep()">
-                        <span class="btn-icon">😴</span>
+                    </div>
+                    <div class="action-item" data-action="sleep" onclick="selectAction('sleep')">
+                        <span class="action-icon">😴</span>
                         <span>Sleep</span>
-                    </button>
-                    <button class="action-btn" onclick="giveOffering()">
-                        <span class="btn-icon">🌺</span>
-                        <span>Offering</span>
-                    </button>
+                    </div>
+                    <div class="action-item" data-action="battle" onclick="selectAction('battle')">
+                        <span class="action-icon">⚔️</span>
+                        <span>Battle</span>
+                    </div>
+                    <div class="action-item" data-action="status" onclick="selectAction('status')">
+                        <span class="action-icon">📊</span>
+                        <span>Status</span>
+                    </div>
+                    <div class="action-item" data-action="call" onclick="selectAction('call')">
+                        <span class="action-icon">📱</span>
+                        <span>Call</span>
+                    </div>
+                    <div class="action-item" data-action="reset" onclick="selectAction('reset')">
+                        <span class="action-icon">🔄</span>
+                        <span>Reset</span>
+                    </div>
                 </div>
 
-                <div class="info-panel">
-                    <div class="info-item">
-                        <strong>Type:</strong> <span id="monster-type">-</span>
-                    </div>
-                    <div class="info-item">
-                        <strong>Age:</strong> <span id="pet-age">0 days</span>
-                    </div>
-                    <div class="info-item">
-                        <strong>Coins:</strong> <span id="coins">100</span> 💰
-                    </div>
-                </div>
-
-                <div class="menu-buttons">
-                    <button class="menu-btn" onclick="showShop()">🏪 Shop</button>
-                    <button class="menu-btn" onclick="showAchievements()">🏆 Achievements</button>
-                    <button class="menu-btn" onclick="resetGame()">🔄 Reset</button>
+                <!-- Digivice Button Navigation -->
+                <div class="button-nav">
+                    <button class="nav-button left" onclick="navigateLeft()">◄</button>
+                    <button class="nav-button center" onclick="executeAction()">●</button>
+                    <button class="nav-button right" onclick="navigateRight()">►</button>
                 </div>
             </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battle-screen" class="screen hidden">
+            <div class="battle-screen">
+                <div class="battle-area">
+                    <div class="battle-pet">
+                        <div id="battle-pet-sprite" class="battle-sprite">👻</div>
+                        <div class="battle-hp">
+                            HP: <span id="battle-pet-hp">100</span>
+                        </div>
+                    </div>
+                    <div class="battle-enemy">
+                        <div id="battle-enemy-sprite" class="battle-sprite">👹</div>
+                        <div class="battle-hp">
+                            HP: <span id="battle-enemy-hp">80</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="battle-log" class="battle-log">
+                    A wild spirit appears!
+                </div>
+
+                <div class="battle-actions">
+                    <button class="battle-btn" onclick="battleAttack()">Attack</button>
+                    <button class="battle-btn" onclick="battleDefend()">Defend</button>
+                    <button class="battle-btn" onclick="battleSpecial()">Special</button>
+                    <button class="battle-btn" onclick="battleRun()">Run</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status/Menu Overlay -->
+        <div id="menu-overlay" class="menu-overlay hidden">
+            <h2 class="menu-title" id="menu-title">Status</h2>
+            <div class="menu-items" id="menu-content">
+                <!-- Dynamic content -->
+            </div>
+            <button class="menu-close" onclick="closeMenu()">Close</button>
         </div>
 
         <!-- Notification Area -->
@@ -171,13 +236,8 @@
             <p id="notification-text"></p>
         </div>
 
-        <!-- Cultural Info Tooltip -->
-        <div id="tooltip" class="tooltip hidden">
-            <div class="tooltip-content">
-                <h3 id="tooltip-title"></h3>
-                <p id="tooltip-text"></p>
-            </div>
-        </div>
+        <!-- Tooltip (hidden) -->
+        <div id="tooltip" class="tooltip hidden"></div>
     </div>
 
     <script src="monsters.js"></script>
