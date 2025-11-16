@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA Monster V-Pet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🌴 SEA Monster V-Pet 🌴</h1>
+            <div class="time-display">
+                <span id="game-time">Day</span>
+            </div>
+        </header>
+
+        <!-- Monster Selection Screen -->
+        <div id="selection-screen" class="screen">
+            <div class="selection-container">
+                <h2>Choose Your Mythical Companion</h2>
+                <p class="subtitle">Select a creature from Southeast Asian folklore</p>
+
+                <div class="monster-grid">
+                    <div class="monster-card" data-monster="pontianak">
+                        <div class="monster-icon">👻</div>
+                        <h3>Pontianak</h3>
+                        <p class="origin">Malaysia/Indonesia</p>
+                        <p class="description">A vampiric ghost. Loves darkness and offerings of flowers.</p>
+                        <button class="select-btn" onclick="selectMonster('pontianak')">Choose</button>
+                    </div>
+
+                    <div class="monster-card" data-monster="naga">
+                        <div class="monster-icon">🐉</div>
+                        <h3>Naga</h3>
+                        <p class="origin">Regional</p>
+                        <p class="description">A divine serpent. Prefers water and sacred offerings.</p>
+                        <button class="select-btn" onclick="selectMonster('naga')">Choose</button>
+                    </div>
+
+                    <div class="monster-card" data-monster="krasue">
+                        <div class="monster-icon">💫</div>
+                        <h3>Krasue</h3>
+                        <p class="origin">Thailand</p>
+                        <p class="description">A floating head spirit. Active at night, mysterious nature.</p>
+                        <button class="select-btn" onclick="selectMonster('krasue')">Choose</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <!-- Pet Display Area -->
+            <div class="pet-display">
+                <div class="environment" id="environment">
+                    <div class="pet-container">
+                        <div id="pet-sprite" class="pet-sprite">
+                            <span id="pet-icon" class="pet-icon">👻</span>
+                            <div id="pet-expression" class="pet-expression"></div>
+                        </div>
+                        <div class="pet-name-display">
+                            <h2 id="pet-name-label">My Pet</h2>
+                            <p class="pet-stage" id="pet-stage">Baby</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="stats-panel">
+                    <div class="stat-bar">
+                        <div class="stat-label">
+                            <span>❤️ Health</span>
+                            <span id="health-value">100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="health-bar" class="progress-fill health"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <div class="stat-label">
+                            <span>🍖 Hunger</span>
+                            <span id="hunger-value">100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="hunger-bar" class="progress-fill hunger"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <div class="stat-label">
+                            <span>😊 Happiness</span>
+                            <span id="happiness-value">100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="happiness-bar" class="progress-fill happiness"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <div class="stat-label">
+                            <span>⚡ Energy</span>
+                            <span id="energy-value">100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="energy-bar" class="progress-fill energy"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <div class="stat-label">
+                            <span>⭐ Experience</span>
+                            <span id="exp-value">0</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="exp-bar" class="progress-fill exp"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="feedPet()">
+                        <span class="btn-icon">🍖</span>
+                        <span>Feed</span>
+                    </button>
+                    <button class="action-btn" onclick="playWithPet()">
+                        <span class="btn-icon">🎮</span>
+                        <span>Play</span>
+                    </button>
+                    <button class="action-btn" onclick="cleanPet()">
+                        <span class="btn-icon">🧹</span>
+                        <span>Clean</span>
+                    </button>
+                    <button class="action-btn" onclick="putToSleep()">
+                        <span class="btn-icon">😴</span>
+                        <span>Sleep</span>
+                    </button>
+                    <button class="action-btn" onclick="giveOffering()">
+                        <span class="btn-icon">🌺</span>
+                        <span>Offering</span>
+                    </button>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-item">
+                        <strong>Type:</strong> <span id="monster-type">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Age:</strong> <span id="pet-age">0 days</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Coins:</strong> <span id="coins">100</span> 💰
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <button class="menu-btn" onclick="showShop()">🏪 Shop</button>
+                    <button class="menu-btn" onclick="showAchievements()">🏆 Achievements</button>
+                    <button class="menu-btn" onclick="resetGame()">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Area -->
+        <div id="notification" class="notification hidden">
+            <p id="notification-text"></p>
+        </div>
+
+        <!-- Cultural Info Tooltip -->
+        <div id="tooltip" class="tooltip hidden">
+            <div class="tooltip-content">
+                <h3 id="tooltip-title"></h3>
+                <p id="tooltip-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="monsters.js"></script>
+    <script src="storage.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
